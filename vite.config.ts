@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/nova-crm/', // REPLACE 'nova-crm-mockup' with your actual GitHub repository name
+  base: '/nova-crm-mockup/', // REPLACE 'nova-crm-mockup' with your actual GitHub repository name
 });

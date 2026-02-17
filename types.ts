@@ -47,6 +47,7 @@ export interface Lead {
   assignedUserId: string;
   lastActivity: string;
   regionCode?: string;
+  isRejected?: boolean;
 }
 
 export interface Pod {
@@ -70,4 +71,4 @@ export interface Account {
   assignedUserId: string;
 }
 
-export type AppView = 'dashboard' | 'leads' | 'accounts' | 'kanban' | 'admin' | 'lead-detail';
+export type AppView = 'dashboard' | 'leads' | 'new-leads' | 'accounts' | 'kanban' | 'admin' | 'lead-detail';

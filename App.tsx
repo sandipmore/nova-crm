@@ -6,6 +6,7 @@ import Sidebar from './components/Sidebar';
 import TopNav from './components/TopNav';
 import Dashboard from './components/Dashboard';
 import LeadTable from './components/LeadTable';
+import NewLeadsTable from './components/NewLeadsTable';
 import LeadDetail from './components/LeadDetail';
 import KanbanBoard from './components/KanbanBoard';
 import AdminSettings from './components/AdminSettings';
@@ -27,6 +28,14 @@ const App: React.FC = () => {
     if (currentUser.role === 'admin') return []; 
     return leads.filter(l => l.assignedUserId === currentUser.id);
   }, [currentUser, leads]);
+
+  const unassignedLeads = useMemo(() => {
+    return leads.filter(l => (!l.assignedUserId || l.assignedUserId === '') && !l.isRejected);
+  }, [leads]);
+
+  const rejectedLeads = useMemo(() => {
+    return leads.filter(l => l.isRejected);
+  }, [leads]);
 
   const userTasks = useMemo(() => {
     if (!currentUser) return [];
@@ -55,12 +64,32 @@ const App: React.FC = () => {
     setCurrentView('lead-detail');
   };
 
+  const handleAcceptLead = (leadId: string) => {
+    if (!currentUser) return;
+    setLeads(prev => prev.map(l => 
+      l.id === leadId ? { ...l, assignedUserId: currentUser.id, isRejected: false } : l
+    ));
+    setCurrentView('leads');
+  };
+
+  const handleRejectLead = (leadId: string) => {
+    setLeads(prev => prev.map(l => 
+      l.id === leadId ? { ...l, isRejected: true, assignedUserId: '' } : l
+    ));
+  };
+
+  const handleRestoreLead = (leadId: string) => {
+    setLeads(prev => prev.map(l => 
+      l.id === leadId ? { ...l, isRejected: false } : l
+    ));
+  };
+
   const updateLeadStatus = (leadId: string, newStatus: any) => {
     setLeads(prev => prev.map(l => l.id === leadId ? { ...l, status: newStatus } : l));
   };
 
   const assignLeadToUser = (leadId: string, userId: string) => {
-    setLeads(prev => prev.map(l => l.id === leadId ? { ...l, assignedUserId: userId } : l));
+    setLeads(prev => prev.map(l => l.id === leadId ? { ...l, assignedUserId: userId, isRejected: false } : l));
   };
 
   const addTask = (task: Task) => {
@@ -98,6 +127,16 @@ const App: React.FC = () => {
         return isAdmin ? 
           <div className="p-8 text-slate-500 italic">Individual lead records are restricted for Admin roles. Please use the Assignment portal.</div> : 
           <LeadTable leads={userLeads} onViewLead={handleViewLead} />;
+      case 'new-leads':
+        return isAdmin ?
+          <div className="p-8 text-slate-500 italic">Admins manage unassigned leads through the Admin Portal.</div> :
+          <NewLeadsTable 
+            availableLeads={unassignedLeads} 
+            rejectedLeads={rejectedLeads}
+            onAccept={handleAcceptLead} 
+            onReject={handleRejectLead}
+            onRestore={handleRestoreLead}
+          />;
       case 'kanban':
         return isAdmin ? 
           <div className="p-8 text-slate-500 italic">Pipeline visualization is restricted for sales users only.</div> : 

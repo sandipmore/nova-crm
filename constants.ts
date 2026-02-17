@@ -13,6 +13,11 @@ export const MOCK_LEADS: Lead[] = [
   { id: 'l3', name: 'OPP-1003', company: 'Pearson Hardman', title: 'Partner', email: 'hidden@pearson.com', phone: '***-***-****', status: LeadStatus.QUALIFIED, value: 75000, assignedUserId: 'u3', lastActivity: '2023-10-23', regionCode: 'EU-CENTRAL' },
   { id: 'l4', name: 'OPP-1004', company: 'Specter Litt', title: 'Senior Associate', email: 'hidden@specter.com', phone: '***-***-****', status: LeadStatus.PROPOSAL, value: 45000, assignedUserId: 'u3', lastActivity: '2023-10-22', regionCode: 'US-WEST' },
   { id: 'l5', name: 'OPP-1005', company: 'Specter Litt', title: 'Managing Partner', email: 'hidden@specter.com', phone: '***-***-****', status: LeadStatus.CLOSED_WON, value: 300000, assignedUserId: 'u2', lastActivity: '2023-10-21', regionCode: 'US-EAST' },
+  // Unassigned Leads for the "New Leads" view
+  { id: 'l6', name: 'OPP-2001', company: 'Hooli Inc', title: 'Lead Architect', email: 'hidden@hooli.com', phone: '***-***-****', status: LeadStatus.NEW, value: 85000, assignedUserId: '', lastActivity: '2023-10-26', regionCode: 'US-WEST' },
+  { id: 'l7', name: 'OPP-2002', company: 'Pied Piper', title: 'CEO', email: 'hidden@piedpiper.com', phone: '***-***-****', status: LeadStatus.NEW, value: 150000, assignedUserId: '', lastActivity: '2023-10-26', regionCode: 'US-WEST' },
+  { id: 'l8', name: 'OPP-2003', company: 'Cyberdyne Systems', title: 'Director of AI', email: 'hidden@cyberdyne.com', phone: '***-***-****', status: LeadStatus.NEW, value: 250000, assignedUserId: '', lastActivity: '2023-10-26', regionCode: 'EU-CENTRAL' },
+  { id: 'l9', name: 'OPP-2004', company: 'Stark Industries', title: 'Procurement Head', email: 'hidden@stark.com', phone: '***-***-****', status: LeadStatus.NEW, value: 500000, assignedUserId: '', lastActivity: '2023-10-26', regionCode: 'US-EAST' },
 ];
 
 export const MOCK_TASKS: Task[] = [
